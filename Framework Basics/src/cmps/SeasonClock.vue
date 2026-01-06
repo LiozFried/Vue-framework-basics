@@ -1,18 +1,14 @@
 <template>
-    <section
-    class="season-clock"
-    :class="{ dark: isDark}"
-    @click="toggleDark"
-    >
-    <h2>{{ seasonName }}</h2>
-    <img :src="seasonImg" alt="season icon">
+    <section class="season-clock" :class="{ dark: isDark }" @click="toggleDark">
+        <h2>{{ seasonName }}</h2>
+        <img :src="seasonImg" alt="season icon">
 
-    <div class="clock-details">
-        <p>{{ monthName }}, {{ dayName }}</p>
-        <p class="time">{{ time }}</p>
-    </div>
+        <div class="clock-details">
+            <p>{{ monthName }}, {{ dayName }}</p>
+            <p class="time">{{ time }}</p>
+        </div>
 
-    <p class="hint">Click anywhere to toggle Dark Mode</p>
+        <p class="hint">Click anywhere to toggle Dark Mode</p>
     </section>
 </template>
 
@@ -45,7 +41,7 @@ export default {
             return this.now.toLocaleString('en-US', { month: 'long' })
         },
         dayName() {
-            returnthis.now.toLocaleString('en-US', { weekday: 'long' })
+            return this.now.toLocaleString('en-US', { weekday: 'long' })
         },
         time() {
             return this.now.toLocaleTimeString('en-US')
@@ -54,13 +50,41 @@ export default {
             const month = this.now.getMonth()
             if (month >= 2 && month <= 4) return 'Spring'
             if (month >= 5 && month <= 7) return 'Summer'
-            if (month >= 8 && month <=10) return 'Autumn'
+            if (month >= 8 && month <= 10) return 'Autumn'
             return 'Winter'
         },
         seasonImg() {
             const season = this.seasonName.toLowerCase()
-            return `../../../public/season-imgs/${season}`
+            return `/season-imgs/${season}.png`
         }
     }
 }
 </script>
+
+<style scoped>
+.season-clock {
+    padding: 2rem;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    background-color: #ad8d8d;
+    transition: 0.3s;
+    user-select: none;
+}
+
+.season-clock.dark {
+    background-color: #2c3e50;
+    color: white;
+}
+
+.time {
+    font-family: monospace;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.hint {
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+</style>
