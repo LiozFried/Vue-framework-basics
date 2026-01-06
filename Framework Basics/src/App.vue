@@ -20,8 +20,15 @@ export default {
 
 <template>
     <main>
-        <AnimalList :animalInfos="animals" />
+        <AnimalList :animal-infos="animals" />
     </main>
 </template>
 
-<style></style>
+<style>
+main {
+    font-family: sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+</style>

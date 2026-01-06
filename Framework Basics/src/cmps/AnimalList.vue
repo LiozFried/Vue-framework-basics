@@ -35,4 +35,31 @@ export default {
 
 </script>
 
-<style></style>
+<style scoped>
+.animal-list {
+    padding: 1rem;
+}
+
+table {
+    width: 100%;
+    margin-top: 1rem;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid lightgreen;
+    padding: 0.3rem;
+    padding-right: 0.5rem;
+    text-align: left;
+}
+
+th {
+    background-color: rgb(69, 167, 69);
+}
+
+a {
+    color: #42b983;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
